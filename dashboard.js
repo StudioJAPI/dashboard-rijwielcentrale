@@ -20,6 +20,10 @@ dash.calc('kernpubliek',{inputs:['publiek'],title:'Instagramvolgers van 35 tot e
 dash.calc('maand',{inputs:['dag','videos'],title:'Weergaven per maand',description:'Dagwaarden opgeteld, TikTok op plaatsingsdatum',fn:(dagen,videos)=>[['10','oktober'],['11','november'],['12','december']].map(([m,naam])=>{const som=(r,k)=>r.filter(x=>x.datum.slice(5,7)===m).reduce((s,x)=>s+Number(x[k]),0);return{maand:naam,facebook:som(dagen,'facebook'),instagram:som(dagen,'instagram'),tiktok:som(videos,'tiktok')}})});
 dash.calc('volgers',{inputs:['dag','platform'],title:'Volgers erbij sinds 1 oktober',description:'Volgers per dag min de stand bij de start',fn:(dagen,platform)=>{const s=Object.fromEntries(platform.map(p=>[p.platform,p.volgers_start]));return dagen.map(r=>({datum:r.datum,facebook:Number(r.fb_volgers)-s.Facebook,instagram:Number(r.ig_volgers)-s.Instagram}))}});
 
+dash.calc('meta_totaal',{inputs:['meta_campagne'],title:'Meta Ads totaal',description:'Som van de vier campagnes, met de kosten per 1.000 weergaven',fn:(campagnes)=>{const u=campagnes.reduce((s,r)=>s+r.uitgegeven,0),w=campagnes.reduce((s,r)=>s+r.weergaven,0);return[{uitgegeven:u,weergaven:w,per_1000:u/w*1000}]}});
+dash.calc('meta_kosten',{inputs:['meta_campagne'],title:'Kosten per resultaat',description:'Uitgaven gedeeld door bezoeken, en door weergaven maal 1.000',fn:(campagnes)=>campagnes.map(r=>({campagne:r.campagne,per_bezoek:r.bezoeken?r.uitgegeven/r.bezoeken:null,per_1000:r.uitgegeven/r.weergaven*1000}))});
+dash.calc('meta_aandeel',{inputs:['meta_leeftijd'],title:'Advertentieweergaven naar leeftijd',description:'Aandeel van elke leeftijdsgroep in procenten',fn:(leeftijden)=>{const t=leeftijden.reduce((s,r)=>s+Number(r.weergaven),0);return leeftijden.map(r=>({leeftijd:r.leeftijd,procent:Number(r.weergaven)/t*100}))}});
+
 function rij(el){const d=dash.data(el.dataset.source);if(d.status!=='ok')return null;if(el.dataset.row)return d.data[+el.dataset.row];const w=el.dataset.where.split('&').map(x=>x.split('=').map(decodeURIComponent));return d.data.find(r=>w.every(([k,v])=>String(r[k])===v))}
 dash.draw('n',el=>{const r=rij(el);if(!r){el.textContent='';return}const v=Number(r[el.dataset.field]),f=el.dataset.fmt;el.textContent=f==='k'?kort(v):nl(v,f?+f:0)});
 dash.draw('t',el=>{const r=rij(el);el.textContent=r?r[el.dataset.field]:''});
@@ -121,3 +125,30 @@ dash.draw('leeftijd',el=>{
 });
 dash.draw('geslacht',el=>{const D=groep('geslacht');el.replaceChildren();if(!D)return;D.forEach((r,i)=>d3.select(el).append('div').style('flex',r.p+' 1 0').style('background',[P,Y,'#3a3a40'][i]).style('color',i<2?K:'#fff').text(r.naam+' '+nl(r.p)+'%'))});
 dash.draw('steden',el=>{const D=groep(el.dataset.g);el.replaceChildren();if(!D)return;const ig=el.dataset.g==='stad_instagram';for(const r of D.slice(0,8)){const l=d3.select(el).append('li');l.append('span').text(r.naam);l.append('i').style('width',r.p/D[0].p*100+'%').style('background',ig?K:P);l.append('span').text(nl(r.p,1)+'%')}});
+
+dash.draw('effect',el=>{
+  const a=dash.data('dag'),m=dash.data('meta_dag');if(a.status!=='ok'||m.status!=='ok'){el.replaceChildren();return}
+  const M=new Map(m.data.map(r=>[r.datum,r])),D=a.data.map(r=>({d:dt(r.datum),v:Number(r.facebook)+Number(r.instagram),w:Number(M.get(r.datum)?.weergaven||0),u:Number(M.get(r.datum)?.uitgegeven||0)}));
+  const o=doek(el,'Weergaven per dag, met de periodes waarin advertenties liepen'),{w,h,svg}=o,x=d3.scaleUtc(d3.extent(D,r=>r.d),[0,w]),y=d3.scaleLinear([0,d3.max(D,r=>r.v)],[h-34,34]),st=w/(D.length-1);
+  const blok=[];D.forEach((r,i)=>{if(!r.u)return;const l=blok[blok.length-1];if(l&&l.b===i-1){l.b=i;l.u+=r.u}else blok.push({a:i,b:i,u:r.u})});
+  for(const b of blok){const x0=Math.max(0,b.a*st-st/2),x1=Math.min(w,b.b*st+st/2);svg.append('rect').attr('x',x0).attr('width',x1-x0).attr('y',0).attr('height',h-34).attr('rx',12).attr('fill',Y).attr('fill-opacity',.17);
+    svg.append('text').attr('x',x0+12).attr('y',22).style('font-weight',600).style('font-size',w<520?'13px':'15px').style('fill',Y).text((w<520?'':'Advertenties aan: ')+'€ '+nl(b.u))}
+  for(const t of y.ticks(3).filter(t=>t>0)){svg.append('line').attr('x2',w).attr('y1',y(t)).attr('y2',y(t)).style('stroke','rgba(255,255,255,.12)');svg.append('text').attr('y',y(t)-6).style('fill','rgba(255,255,255,.65)').text(kort(t))}
+  svg.append('path').attr('d',d3.area().x(r=>x(r.d)).y0(h-34).y1(r=>y(r.v))(D)).attr('fill','#e0d7fb').attr('fill-opacity',.22);
+  svg.append('path').attr('d',d3.line().x(r=>x(r.d)).y(r=>y(r.v))(D)).attr('fill','none').style('stroke','#e0d7fb').style('stroke-width',2.5).style('stroke-linejoin','round');
+  asX(o,x,h-8,D,'rgba(255,255,255,.65)',0);
+  const lijn=svg.append('line').attr('y1',30).attr('y2',h-34).style('stroke','#fff').style('opacity',0),bis=d3.bisector(r=>r.d).center;
+  svg.append('rect').attr('width',w).attr('height',h).attr('fill','transparent').on('pointermove pointerdown',e=>{const r=D[bis(D,x.invert(d3.pointer(e,svg.node())[0]))];lijn.attr('x1',x(r.d)).attr('x2',x(r.d)).style('opacity',.5);toon(o,x(r.d),h/2,dag(r.d),[[null,nl(r.v)+' weergaven'],[null,r.u?'€ '+nl(r.u,2)+' aan advertenties':'geen advertenties']])}).on('pointerleave',()=>{weg(o);lijn.style('opacity',0)});
+});
+dash.draw('campagnes',el=>{
+  const c=dash.data('meta_campagne'),k=dash.data('meta_kosten');el.replaceChildren();if(c.status!=='ok'||k.status!=='ok')return;
+  for(const r of c.data){const q=k.data.find(z=>z.campagne===r.campagne),g=d3.select(el).append('div');
+    const n=g.append('div');n.append('h4').text(r.campagne);n.append('span').text(dag(dt(r.van))+' t/m '+dag(dt(r.tot)));
+    for(const[v,l]of[['€ '+nl(r.uitgegeven,2),'uitgegeven'],[nl(r.weergaven),'weergaven'],r.bezoeken?[nl(r.bezoeken)+' bezoeken','€ '+nl(q.per_bezoek,2)+' per bezoek']:['€ '+nl(q.per_1000,2),'per 1.000 weergaven']]){const t=g.append('div');t.append('strong').text(v);t.append('span').text(l)}}
+});
+dash.draw('adleeftijd',el=>{
+  const q=dash.data('meta_aandeel');if(q.status!=='ok'){el.replaceChildren();return}
+  const D=q.data,o=doek(el,'Advertentieweergaven naar leeftijd'),{w,h,svg}=o,x=d3.scaleBand(D.map(r=>r.leeftijd),[0,w]).padding(.16),y=d3.scaleLinear([0,d3.max(D,r=>r.procent)],[h-32,32]);
+  for(const r of D){const cx=x(r.leeftijd)+x.bandwidth()/2;svg.append('rect').attr('x',x(r.leeftijd)).attr('width',x.bandwidth()).attr('y',y(r.procent)).attr('height',h-32-y(r.procent)).attr('rx',10).attr('fill',r.leeftijd==='55-64'||r.leeftijd==='65+'?Y:'rgba(255,255,255,.28)').on('pointermove pointerdown',()=>toon(o,cx,h/2,r.leeftijd+' jaar',[[null,nl(r.procent,1)+'% van de advertentieweergaven']])).on('pointerleave',()=>weg(o));
+    svg.append('text').attr('x',cx).attr('y',y(r.procent)-10).attr('text-anchor','middle').style('font-weight',600).style('font-size','17px').text(nl(r.procent)+'%');svg.append('text').attr('x',cx).attr('y',h-8).attr('text-anchor','middle').style('font-size',w<380?'13px':'15px').text(r.leeftijd)}
+});

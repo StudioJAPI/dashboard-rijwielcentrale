@@ -66,9 +66,9 @@
   <div class="j-top"><img src="assets/japi.png" alt="Studio JAPI"><img src="assets/rwc.png" alt="Rijwielcentrale Eindhoven"><span class="j-date">1 oktober t/m 22 december 2026</span></div>
   <div class="j-intro">
     <h1 class="j-dark" style="background:none">Rijwielcentrale <em>in de kijker.</em></h1>
-    <p class="j-lead" style="color:rgba(255,255,255,.72)">In de twaalf weken hiervoor had jullie Facebookpagina <b style="color:#fff" data-draw="n" data-source="kern" data-field="fb_weergaven_vorige_periode" data-row="0"></b> weergaven. Deze periode zijn het er <b style="color:#fff" data-draw="n" data-source="platform" data-field="weergaven" data-where="platform=Facebook"></b>. Tel Instagram en TikTok erbij op en je hebt de teller hieronder.</p>
+    <p class="j-lead" style="color:rgba(255,255,255,.72)">In de twaalf weken hiervoor had jullie Facebookpagina <b style="color:#fff" data-draw="n" data-source="kern" data-field="fb_weergaven_vorige_periode" data-row="0"></b> weergaven. Deze periode zijn het er <b style="color:#fff" data-draw="n" data-source="platform" data-field="weergaven" data-where="platform=Facebook"></b>. De advertenties gaven daar een flinke zet aan. Tel Instagram en TikTok erbij op en je hebt de teller hieronder.</p>
     <div class="j-kpi">
-      <div id="kpi-weergaven" data-embeddable><strong data-draw="n" data-source="kern" data-field="weergaven" data-row="0"></strong>weergaven op Facebook, Instagram en TikTok</div>
+      <div id="kpi-weergaven" data-embeddable><strong data-draw="n" data-source="kern" data-field="weergaven" data-row="0"></strong>weergaven, organisch en via advertenties</div>
       <div id="kpi-volgers" data-embeddable><strong data-draw="n" data-source="kern" data-field="volgers" data-row="0"></strong>volgers <small>+<span data-draw="n" data-source="kern" data-field="volgers_erbij" data-row="0"></span> erbij</small></div>
       <div id="kpi-interacties" data-embeddable><strong data-draw="n" data-source="kern" data-field="interacties" data-row="0"></strong>likes, reacties en shares</div>
       <div id="kpi-berichten" data-embeddable><strong data-draw="n" data-source="kern" data-field="berichten" data-row="0"></strong>plaatsingen op drie kanalen</div>
@@ -197,15 +197,33 @@
 
 <style>
 .j-ad{border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(164,137,253,.2),rgba(255,255,255,.03) 60%)}
-.j-ad ul{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.j-ad li{border-radius:16px;background:rgba(255,255,255,.07);padding:16px 18px 40px;color:rgba(255,255,255,.75)}
 .j-soon{float:right;background:var(--y);color:var(--k);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}
+.j-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.j-t{border-radius:28px;padding:clamp(20px,2.2vw,32px);font-size:15px;line-height:1.45}
+.j-t strong{display:block;font:400 clamp(38px,4.6vw,66px)/1 JMango,Syne,sans-serif;letter-spacing:-.02em;margin:clamp(24px,3.4vw,52px) 0 12px;min-height:1em;white-space:nowrap}
+.j-t b{display:block;font-size:17px;font-weight:600}
+.j-cam{margin-top:14px}
+.j-cam>div{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:6px 18px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18);align-items:baseline}
+.j-cam h4{margin:0;font:600 18px/1.3 JSans,sans-serif}
+.j-cam span{display:block;font-size:14px;color:rgba(255,255,255,.65)}
+.j-cam strong{display:block;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.j-4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.j-4 .j-t{border-radius:20px}}
+@media(max-width:600px){.j-cam>div{grid-template-columns:repeat(3,minmax(0,1fr))}.j-cam>div>div:first-child{grid-column:1/-1}.j-cam strong{font-size:16px}}
 </style>
 <section class="j-s j-dark" id="advertenties"><div class="j-w">
-  <div class="j-head"><h2>Advertenties <em>onder de loep.</em></h2></div>
-  <div class="j-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
-    <div class="j-pan j-ad" id="meta-ads"><span class="j-soon">Cijfers volgen</span><h3>Meta Ads</h3><ul><li>Uitgegeven</li><li>Bereik</li><li>Klikken</li><li>Kosten per klik</li></ul></div>
-    <div class="j-pan j-ad" id="google-ads"><span class="j-soon">Cijfers volgen</span><h3>Google Ads</h3><ul><li>Uitgegeven</li><li>Vertoningen</li><li>Klikken</li><li>Conversies</li></ul></div>
+  <div class="j-head"><h2>Advertenties aan, <em>bereik omhoog.</em></h2>
+  <p class="j-lead">Zodra de advertenties op Facebook en Instagram liepen, schoten de weergaven omhoog. Stonden ze uit, dan viel het bereik bijna stil.</p></div>
+  <div class="j-4" id="meta-ads">
+    <div class="j-t" id="ads-uitgegeven" data-embeddable style="background:var(--y);color:var(--k)"><b>Uitgegeven</b><strong>€ <span data-draw="n" data-source="meta_totaal" data-field="uitgegeven" data-row="0"></span></strong>aan Meta Ads, verdeeld over vier campagnes</div>
+    <div class="j-t" id="ads-weergaven" data-embeddable style="background:var(--p);color:var(--k)"><b>Weergaven</b><strong data-draw="n" data-fmt="k" data-source="meta_totaal" data-field="weergaven" data-row="0"></strong>voor € <span data-draw="n" data-fmt="2" data-source="meta_totaal" data-field="per_1000" data-row="0"></span> per 1.000</div>
+    <div class="j-t" id="ads-profiel" data-embeddable style="background:var(--l);color:var(--k)"><b>Instagram-profiel</b><strong data-draw="n" data-source="meta_campagne" data-field="bezoeken" data-where="campagne=Instagram-profiel"></strong>bezoeken voor € <span data-draw="n" data-fmt="2" data-source="meta_kosten" data-field="per_bezoek" data-where="campagne=Instagram-profiel"></span> per stuk</div>
+    <div class="j-t" id="ads-website" data-embeddable style="background:#fff;color:var(--k)"><b>Website</b><strong data-draw="n" data-source="meta_campagne" data-field="bezoeken" data-where="campagne=Websiteverkeer"></strong>bezoeken voor € <span data-draw="n" data-fmt="2" data-source="meta_kosten" data-field="per_bezoek" data-where="campagne=Websiteverkeer"></span> per stuk</div>
+  </div>
+  <div class="j-2">
+    <div class="j-pan j-ad j-wide" id="ads-effect" data-embeddable><h3>Het effect van adverteren</h3><p>Weergaven per dag op Facebook en Instagram samen. In de gele vlakken stonden de advertenties aan.</p><div class="j-ch" style="height:320px" data-draw="effect" data-source="dag meta_dag"></div></div>
+    <div class="j-pan j-ad j-wide" id="ads-campagnes" data-embeddable><h3>De vier Meta-campagnes</h3><div class="j-cam" data-draw="campagnes" data-source="meta_campagne meta_kosten"></div></div>
+    <div class="j-pan j-ad j-wide" id="ads-leeftijd" data-embeddable><h3>Wie zag de advertenties?</h3><p>Verdeling van de advertentieweergaven naar leeftijd. De 55-plussers zijn het sterkst vertegenwoordigd.</p><div class="j-ch" style="height:260px" data-draw="adleeftijd" data-source="meta_aandeel"></div></div>
+    <div class="j-pan j-ad j-wide" id="google-ads"><span class="j-soon">Cijfers volgen</span><h3>Google Ads</h3></div>
   </div>
 </div></section>
 
@@ -236,6 +254,7 @@
   <p>Weergaven: hoe vaak een post, reel of video in beeld kwam. Eén persoon kan meerdere keren meetellen.</p>
   <p>Interacties: likes, reacties, opgeslagen en gedeelde berichten. Op Facebook tellen klikken op berichten ook mee.</p>
   <p>Totalen komen rechtstreeks uit Metricool. Dagwaarden zijn afgelezen uit de Metricool-grafieken en afgerond, dus een dag of maand kan ongeveer 1% afwijken.</p>
+  <p>Advertentiecijfers komen rechtstreeks uit Meta Ads. Meta en Metricool tellen weergaven niet op dezelfde manier, dus je kunt ze niet van elkaar aftrekken. Weergaven via advertenties tellen mee bij Facebook en Instagram en drukken daar het aantal interacties per 1.000 weergaven.</p>
   <p>TikTok-weergaven staan in de maand waarin de video is geplaatst en zitten niet in de daggrafiek.</p></details></footer>
 </div>
 </div>
