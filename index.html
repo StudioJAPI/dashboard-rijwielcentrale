@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rijwielcentrale Eindhoven dashboard | Studio JAPI</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.png">
+<style>body{margin:0;background:#0a0a0a}</style>
+</head>
+<body>
+<div id="dash-root">
+<style>
+@font-face{font-family:JMango;src:url(assets/BlackMango.ttf) format("truetype");font-display:swap}
+@font-face{font-family:JSans;src:url(assets/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+#dash-root{--dash-gutter:0}
+.j{--p:#a489fd;--l:#e0d7fb;--y:#f8ff63;--k:#0a0a0a;--g:#f4f4f2;font:400 16px/1.6 JSans,"DM Sans",sans-serif;color:var(--k);background:var(--k);overflow-x:clip;color-scheme:light}
+.j *{box-sizing:border-box;min-width:0}
+.j h1,.j h2,.j h3,.j-m{font-family:JMango,Syne,sans-serif;font-weight:400;margin:0;text-wrap:balance}
+.j h1{font-size:clamp(46px,9.2vw,124px);line-height:.95;letter-spacing:-.03em;color:#fff}
+.j h2{font-size:clamp(36px,5.6vw,72px);line-height:1.02;letter-spacing:-.02em}
+.j h3{font-size:24px;line-height:1.15}
+.j p{margin:0}
+.j-s{padding:clamp(64px,9vw,120px) clamp(20px,4.5vw,64px)}
+.j-w{max-width:1320px;margin:0 auto}
+.j-dark{background:var(--k);color:#fff}.j-gray{background:var(--g)}.j-white{background:#fff}
+.j-dark em{font-style:normal;color:var(--y)}.j-gray em,.j-white em{font-style:normal;color:#7c5cf0}
+.j-lead{font-size:clamp(17px,1.6vw,20px);max-width:60ch;margin-top:22px!important;color:#55555a}
+.j-dark .j-lead{color:rgba(255,255,255,.68)}
+.j-lead b{font-weight:600;color:var(--k)}.j-dark .j-lead b{color:#fff}
+.j-head{margin-bottom:clamp(36px,5vw,60px)}
+.j-btns{display:flex;flex-wrap:wrap;gap:8px}
+.j-btn{font:500 15px/1 JSans,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer}
+.j-btn:hover{border-color:#fff}.j-btn[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--k)}
+.j-btn:focus-visible,.j summary:focus-visible,.j-strip:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+.j svg{display:block;width:100%;overflow:visible}
+.j svg text{font-family:JSans,sans-serif;font-size:13px;fill:currentColor}
+.j-ch{position:relative}
+.j-tip{position:absolute;top:0;left:0;pointer-events:none;background:#fff;color:var(--k);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.35);opacity:0;white-space:nowrap;z-index:5}
+.j-tip b{display:block;font-weight:600}
+.j-tip i,.j-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;font-style:normal}
+.j-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+</style>
+<div class="j" lang="nl">
+
+<style>
+.j-hero{position:relative;background:var(--k);color:#fff;overflow:hidden;padding:28px 0 0}
+.j-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 78% 38%,rgba(164,137,253,.42),transparent 62%),radial-gradient(ellipse 40% 40% at 8% 88%,rgba(248,255,99,.13),transparent 55%)}
+.j-hero>div:not(.j-glow){position:relative;padding-inline:clamp(20px,4.5vw,64px)}
+.j-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.j-top img{height:58px;width:auto;display:block}.j-top img+img{height:50px;padding-left:22px;border-left:1px solid rgba(255,255,255,.25)}
+.j-date{margin-left:auto;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:9px 18px;font-size:14px}
+.j-intro{padding-top:clamp(56px,8vw,110px)!important}
+.j-intro .j-lead{margin-top:30px!important}
+.j-kpi{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);align-items:end;margin-top:clamp(44px,6vw,80px)}
+.j-kpi div{font-size:15px;color:rgba(255,255,255,.68)}
+.j-kpi strong{display:block;font:400 clamp(34px,4.2vw,60px)/1 JMango,Syne,sans-serif;color:#fff;margin-bottom:10px;letter-spacing:-.02em;min-height:1em}
+.j-kpi div:first-child strong{font-size:clamp(62px,8.8vw,128px);color:var(--y);line-height:.9}
+.j-kpi small{font-size:15px;color:var(--p);font-weight:600}
+.j-bar{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-top:clamp(48px,6vw,76px)}
+.j-big{height:clamp(300px,36vw,440px);margin-top:20px}
+@media(max-width:760px){.j-kpi{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.j-kpi div:first-child{grid-column:1/-1}.j-date{margin-left:0}}
+</style>
+<section class="j-hero" id="overzicht">
+  <div class="j-glow"></div>
+  <div class="j-top"><img src="assets/japi.png" alt="Studio JAPI"><img src="assets/rwc.png" alt="Rijwielcentrale Eindhoven"><span class="j-date">1 oktober t/m 22 december 2026</span></div>
+  <div class="j-intro">
+    <h1 class="j-dark" style="background:none">Rijwielcentrale <em>in de kijker.</em></h1>
+    <p class="j-lead" style="color:rgba(255,255,255,.72)">In de twaalf weken hiervoor had jullie Facebookpagina <b style="color:#fff" data-draw="n" data-source="kern" data-field="fb_weergaven_vorige_periode" data-row="0"></b> weergaven. Deze periode zijn het er <b style="color:#fff" data-draw="n" data-source="platform" data-field="weergaven" data-where="platform=Facebook"></b>. Tel Instagram en TikTok erbij op en je hebt de teller hieronder.</p>
+    <div class="j-kpi">
+      <div id="kpi-weergaven" data-embeddable><strong data-draw="n" data-source="kern" data-field="weergaven" data-row="0"></strong>weergaven op Facebook, Instagram en TikTok</div>
+      <div id="kpi-volgers" data-embeddable><strong data-draw="n" data-source="kern" data-field="volgers" data-row="0"></strong>volgers <small>+<span data-draw="n" data-source="kern" data-field="volgers_erbij" data-row="0"></span> erbij</small></div>
+      <div id="kpi-interacties" data-embeddable><strong data-draw="n" data-source="kern" data-field="interacties" data-row="0"></strong>likes, reacties en shares</div>
+      <div id="kpi-berichten" data-embeddable><strong data-draw="n" data-source="kern" data-field="berichten" data-row="0"></strong>plaatsingen op drie kanalen</div>
+    </div>
+    <div class="j-bar"><h3 id="dag-titel">Weergaven per dag</h3>
+      <div class="j-btns" role="group" aria-label="Kies kanaal">
+        <button class="j-btn" type="button" data-kan="alles" aria-pressed="true">Samen</button>
+        <button class="j-btn" type="button" data-kan="facebook" aria-pressed="false">Facebook</button>
+        <button class="j-btn" type="button" data-kan="instagram" aria-pressed="false">Instagram</button>
+      </div></div>
+  </div>
+  <div class="j-ch j-big" id="weergaven-per-dag" style="padding:0" data-draw="dag" data-source="dag videos" data-embeddable></div>
+</section>
+
+<style>
+.j-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.j-c{border-radius:28px;padding:clamp(26px,2.8vw,40px);display:flex;flex-direction:column}
+.j-c .j-role{font-size:17px;font-weight:500}
+.j-c .j-hug{font:400 clamp(64px,8vw,116px)/.9 JMango,Syne,sans-serif;letter-spacing:-.03em;margin:clamp(36px,5vw,72px) 0 10px;min-height:.9em}
+.j-c dl{margin:34px 0 0;font-size:16px}
+.j-c dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.j-c dt,.j-c dd{margin:0}.j-c dd{font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.j-3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="j-s j-gray" id="kanalen"><div class="j-w">
+  <div class="j-head"><h2>Drie kanalen, <em>drie rollen.</em></h2>
+  <p class="j-lead">Facebook zorgt voor het grote bereik. Instagram bouwt de achterban. Op TikTok komt de meeste reactie los, met de minste weergaven.</p></div>
+  <div class="j-3">
+    <article class="j-c" id="facebook" data-embeddable style="background:var(--p)"><h3>Facebook</h3><span class="j-role">Het bereik</span>
+      <div class="j-hug" data-draw="n" data-fmt="k" data-source="platform" data-field="weergaven" data-where="platform=Facebook"></div><span>weergaven</span>
+      <dl><div><dt>Volgers</dt><dd data-draw="n" data-source="platform" data-field="volgers" data-where="platform=Facebook"></dd></div>
+      <div><dt>Volgers erbij</dt><dd data-draw="n" data-source="platform" data-field="groei" data-where="platform=Facebook"></dd></div>
+      <div><dt>Interacties</dt><dd data-draw="n" data-source="platform" data-field="interacties" data-where="platform=Facebook"></dd></div>
+      <div><dt>Interacties per 1.000 weergaven</dt><dd data-draw="n" data-fmt="1" data-source="ratio" data-field="per_1000" data-where="platform=Facebook"></dd></div></dl></article>
+    <article class="j-c" id="instagram" data-embeddable style="background:var(--y)"><h3>Instagram</h3><span class="j-role">De groei</span>
+      <div class="j-hug"><span>+</span><span data-draw="n" data-source="platform" data-field="groei" data-where="platform=Instagram"></span></div><span>nieuwe volgers, van <span data-draw="n" data-source="platform" data-field="volgers_start" data-where="platform=Instagram"></span> naar <span data-draw="n" data-source="platform" data-field="volgers" data-where="platform=Instagram"></span></span>
+      <dl><div><dt>Weergaven</dt><dd data-draw="n" data-source="platform" data-field="weergaven" data-where="platform=Instagram"></dd></div>
+      <div><dt>Interacties</dt><dd data-draw="n" data-source="platform" data-field="interacties" data-where="platform=Instagram"></dd></div>
+      <div><dt>Keer gedeeld</dt><dd data-draw="n" data-source="platform" data-field="gedeeld" data-where="platform=Instagram"></dd></div>
+      <div><dt>Interacties per 1.000 weergaven</dt><dd data-draw="n" data-fmt="1" data-source="ratio" data-field="per_1000" data-where="platform=Instagram"></dd></div></dl></article>
+    <article class="j-c" id="tiktok" data-embeddable style="background:var(--k);color:#fff"><h3>TikTok</h3><span class="j-role">De reactie</span>
+      <div class="j-hug" data-draw="n" data-source="platform" data-field="interacties" data-where="platform=TikTok"></div><span>likes, reacties en shares</span>
+      <dl><div><dt>Weergaven</dt><dd data-draw="n" data-source="platform" data-field="weergaven" data-where="platform=TikTok"></dd></div>
+      <div><dt>Volgers</dt><dd data-draw="n" data-source="platform" data-field="volgers" data-where="platform=TikTok"></dd></div>
+      <div><dt>Keer gedeeld</dt><dd data-draw="n" data-source="platform" data-field="gedeeld" data-where="platform=TikTok"></dd></div>
+      <div><dt>Interacties per 1.000 weergaven</dt><dd data-draw="n" data-fmt="1" data-source="ratio" data-field="per_1000" data-where="platform=TikTok"></dd></div></dl></article>
+  </div>
+</div></section>
+
+<style>
+.j-strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px clamp(20px,4.5vw,64px) 26px;margin:0 calc(-1*clamp(20px,4.5vw,64px));scrollbar-color:var(--p) transparent}
+.j-v{flex:0 0 clamp(218px,21vw,270px);scroll-snap-align:center;position:relative;aspect-ratio:3/4.7;border-radius:24px;overflow:hidden;background:#222;color:#fff}
+.j-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.j-v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.05) 25%,rgba(10,10,10,.92) 72%)}
+.j-vt{position:absolute;inset:auto 20px 18px;z-index:1;font-size:14px;line-height:1.4}
+.j-vt strong{display:block;font:400 46px/1 JMango,Syne,sans-serif;color:var(--y);letter-spacing:-.02em}
+.j-vt h3{font-size:20px;margin:12px 0 8px}
+.j-vt span{display:block;color:rgba(255,255,255,.78)}
+.j-vd{position:absolute;z-index:1;top:16px;left:16px;background:var(--l);color:var(--k);border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+.j-top3{margin-top:clamp(36px,5vw,64px)}
+.j-top3>div{border-top:1px solid rgba(255,255,255,.25);padding-top:22px}
+.j-top3 span{color:rgba(255,255,255,.68)}
+.j-top3 strong{display:block;font:400 clamp(40px,4.6vw,64px)/1.05 JMango,Syne,sans-serif;color:var(--p);min-height:1em}
+.j-top3 b{display:block;font-weight:600;font-size:18px;min-height:1.5em}
+</style>
+<section class="j-s j-dark" id="videos"><div class="j-w">
+  <div class="j-head" style="display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end">
+    <div style="flex:1 1 420px"><h2>Jan en zijn fietsen <em>doen het goed.</em></h2>
+    <p class="j-lead">Tien video's, samen goed voor zo'n <b data-draw="n" data-source="videotaal" data-field="weergaven" data-row="0"></b> weergaven. Op Facebook alleen al is er ruim <b data-draw="n" data-source="kern" data-field="kijkuren" data-row="0"></b> uur naar gekeken.</p></div>
+    <div class="j-btns" role="group" aria-label="Sorteer video's">
+      <button class="j-btn" type="button" data-sort="weergaven" aria-pressed="true">Meest bekeken</button>
+      <button class="j-btn" type="button" data-sort="interacties" aria-pressed="false">Meeste interacties</button>
+      <button class="j-btn" type="button" data-sort="datum" aria-pressed="false">Nieuwste</button></div>
+  </div>
+  <div class="j-strip" id="video-ranglijst" tabindex="0" role="region" aria-label="Video's, schuif opzij" data-draw="videos" data-source="videos" data-embeddable></div>
+  <div class="j-3 j-top3">
+    <div><span>Meest bekeken</span><strong data-draw="n" data-fmt="k" data-source="toppers" data-field="waarde" data-where="prijs=bekeken"></strong><b data-draw="t" data-source="toppers" data-field="video" data-where="prijs=bekeken"></b><span>weergaven op drie kanalen</span></div>
+    <div><span>Meeste interacties</span><strong data-draw="n" data-source="toppers" data-field="waarde" data-where="prijs=interacties"></strong><b data-draw="t" data-source="toppers" data-field="video" data-where="prijs=interacties"></b><span>likes, reacties en shares</span></div>
+    <div><span>Langst blijven kijken</span><strong><span style="color:inherit" data-draw="n" data-source="toppers" data-field="waarde" data-where="prijs=kijktijd"></span> sec</strong><b data-draw="t" data-source="toppers" data-field="video" data-where="prijs=kijktijd"></b><span>gemiddelde kijktijd op Facebook</span></div>
+  </div>
+</div></section>
+
+<style>
+.j-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.j-pan{border-radius:28px;padding:clamp(24px,2.8vw,40px)}
+.j-pan .j-ch{height:300px;margin-top:22px}
+.j-pan p{font-size:16px;margin-top:8px;opacity:.78;max-width:52ch}
+.j-wide{grid-column:1/-1}
+@media(max-width:900px){.j-2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="j-s j-white" id="groei"><div class="j-w">
+  <div class="j-head"><h2>November en december <em>trokken de kar.</em></h2>
+  <p class="j-lead">Meer weergaven, meer bezoek op de pagina en sinds december ook merkbaar meer nieuwe volgers.</p></div>
+  <div class="j-2">
+    <div class="j-pan j-dark" id="per-maand" data-embeddable data-source="maand"><h3>Weergaven per maand</h3><p>December loopt tot en met de 22e.</p>
+      <div class="j-key" style="margin-top:16px"><span><i style="background:#a489fd"></i>Facebook</span><span><i style="background:#f8ff63"></i>Instagram</span><span><i style="background:#fff"></i>TikTok</span></div>
+      <div class="j-ch" data-draw="maand"></div></div>
+    <div class="j-pan" id="nieuwe-volgers" style="background:var(--l)" data-embeddable data-source="volgers"><h3>Volgers erbij sinds 1 oktober</h3><p>Instagram groeit gestaag, Facebook schiet in december omhoog.</p><div class="j-ch" style="height:322px" data-draw="volgers"></div></div>
+    <div class="j-pan j-wide" id="paginabezoeken" style="background:var(--y)" data-embeddable><h3>Bezoeken aan de Facebookpagina</h3>
+      <p><b data-draw="n" data-source="kern" data-field="paginabezoeken" data-row="0"></b> bezoeken, <b data-draw="n" data-fmt="0" data-source="kern" data-field="paginabezoeken_groei_pct" data-row="0"></b>% meer dan de periode ervoor.</p>
+      <div class="j-ch" style="height:230px" data-draw="bezoek" data-source="dag"></div></div>
+  </div>
+</div></section>
+
+<style>
+.j-list{list-style:none;margin:24px 0 0;padding:0}
+.j-list li{display:grid;grid-template-columns:8.2em minmax(0,1fr) 4em;gap:12px;align-items:center;padding:7px 0;font-size:16px}
+.j-list i{display:block;height:14px;border-radius:0 7px 7px 0;min-width:3px}
+.j-list span:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.j-split{display:flex;gap:3px;height:74px;margin-top:22px}
+.j-split div{border-radius:8px;padding:12px 14px;font-weight:600;line-height:1.25;overflow:hidden}
+.j-split div:first-child{border-radius:20px 8px 8px 20px}.j-split div:last-child{border-radius:8px 20px 20px 8px}
+</style>
+<section class="j-s j-gray" id="publiek"><div class="j-w">
+  <div class="j-head"><h2>Wie kijkt <em>er mee?</em></h2>
+  <p class="j-lead">Op Instagram is <b><span data-draw="n" data-fmt="0" data-source="kernpubliek" data-field="procent" data-row="0"></span>%</b> van de volgers tussen de 35 en 54 jaar, en <b><span data-draw="n" data-fmt="0" data-source="publiek" data-field="procent" data-where="groep=stad_instagram&amp;naam=Eindhoven"></span>%</b> komt uit Eindhoven. Op Facebook zit het publiek verder verspreid over het land.</p></div>
+  <div class="j-2">
+    <div class="j-pan j-white" id="leeftijd" data-embeddable><h3>Leeftijd op Instagram</h3><div class="j-ch" style="height:280px" data-draw="leeftijd" data-source="publiek"></div></div>
+    <div class="j-pan j-dark" id="geslacht" data-embeddable><h3>Man of vrouw op Instagram</h3><div class="j-split" data-draw="geslacht" data-source="publiek"></div>
+      <h3 style="margin-top:44px">Volgers uit Nederland</h3>
+      <div style="display:flex;gap:40px;margin-top:18px;flex-wrap:wrap"><div><span class="j-m" style="font-size:52px;line-height:1.1;color:var(--y)"><span data-draw="n" data-fmt="0" data-source="publiek" data-field="procent" data-where="groep=land_instagram&amp;naam=Nederland"></span>%</span><br>Instagram</div><div><span class="j-m" style="font-size:52px;line-height:1.1;color:var(--p)"><span data-draw="n" data-fmt="0" data-source="publiek" data-field="procent" data-where="groep=land_facebook&amp;naam=Nederland"></span>%</span><br>Facebook</div></div></div>
+    <div class="j-pan j-white" id="steden-instagram" data-embeddable><h3>Topsteden Instagram</h3><ul class="j-list" data-draw="steden" data-g="stad_instagram" data-source="publiek"></ul></div>
+    <div class="j-pan j-white" id="steden-facebook" data-embeddable><h3>Topsteden Facebook</h3><ul class="j-list" data-draw="steden" data-g="stad_facebook" data-source="publiek"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.j-ad{border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(164,137,253,.2),rgba(255,255,255,.03) 60%)}
+.j-ad ul{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.j-ad li{border-radius:16px;background:rgba(255,255,255,.07);padding:16px 18px 40px;color:rgba(255,255,255,.75)}
+.j-soon{float:right;background:var(--y);color:var(--k);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}
+</style>
+<section class="j-s j-dark" id="advertenties"><div class="j-w">
+  <div class="j-head"><h2>Advertenties <em>onder de loep.</em></h2></div>
+  <div class="j-2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+    <div class="j-pan j-ad" id="meta-ads"><span class="j-soon">Cijfers volgen</span><h3>Meta Ads</h3><ul><li>Uitgegeven</li><li>Bereik</li><li>Klikken</li><li>Kosten per klik</li></ul></div>
+    <div class="j-pan j-ad" id="google-ads"><span class="j-soon">Cijfers volgen</span><h3>Google Ads</h3><ul><li>Uitgegeven</li><li>Vertoningen</li><li>Klikken</li><li>Conversies</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.j-find{background:var(--y)}
+.j-find .j-3>div{border-top:2px solid var(--k);padding-top:22px}
+.j-find .j-3 h3{font-size:clamp(26px,2.5vw,34px);margin-bottom:14px}
+.j-find .j-3 p{font-size:17px}
+.j-foot{display:flex;flex-wrap:wrap;gap:30px 60px;justify-content:space-between;align-items:start;padding-block:56px!important}
+.j-foot img{height:70px;width:auto}
+.j-foot details{flex:1 1 420px;max-width:720px;color:rgba(255,255,255,.72);font-size:15px}
+.j-foot summary{cursor:pointer;color:#fff;font-weight:600;padding:12px 0}
+.j-foot details p{margin-bottom:10px}
+@media(max-width:600px){.j-split div{padding:12px 8px;font-size:13px}}
+@media print{.j-strip{flex-wrap:wrap;overflow:visible}}
+@media(prefers-reduced-motion:no-preference){.j-v img{transition:transform .5s}.j-v:hover img{transform:scale(1.05)}.j-glow{animation:jg 8s ease-in-out infinite alternate}@keyframes jg{to{transform:scale(1.1)}}}
+</style>
+<section class="j-s j-find" id="opvallend"><div class="j-w">
+  <div class="j-head"><h2>Wat valt op?</h2></div>
+  <div class="j-3">
+    <div><h3>De bakfiets trekt de massa</h3><p>Geen video werd vaker bekeken of gedeeld. Wel haken kijkers snel af: op Facebook na gemiddeld <b data-draw="n" data-source="videos" data-field="fb_gem_sec" data-where="video=De mooiste bakfiets"></b> seconden.</p></div>
+    <div><h3>Een goede deal houdt vast</h3><p>De jubileumdeal werd op Facebook het langst bekeken en kreeg de meeste interacties. Een concrete aanbieding lijkt te werken.</p></div>
+    <div><h3>Fietsers sturen het door</h3><p>Op Instagram en TikTok is jullie content <b data-draw="n" data-source="kern" data-field="gedeeld" data-row="0"></b> keer gedeeld. Mond-tot-mondreclame, maar dan digitaal.</p></div>
+  </div>
+</div></section>
+<footer class="j-s j-dark j-foot" id="toelichting"><img src="assets/japi.png" alt="Studio JAPI">
+  <details><summary>Zo lees je deze cijfers</summary>
+  <p>Weergaven: hoe vaak een post, reel of video in beeld kwam. Eén persoon kan meerdere keren meetellen.</p>
+  <p>Interacties: likes, reacties, opgeslagen en gedeelde berichten. Op Facebook tellen klikken op berichten ook mee.</p>
+  <p>Totalen komen rechtstreeks uit Metricool. Dagwaarden zijn afgelezen uit de Metricool-grafieken en afgerond, dus een dag of maand kan ongeveer 1% afwijken.</p>
+  <p>TikTok-weergaven staan in de maand waarin de video is geplaatst en zitten niet in de daggrafiek.</p></details></footer>
+</div>
+</div>
+<script src="assets/d3.js"></script>
+<script src="data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
