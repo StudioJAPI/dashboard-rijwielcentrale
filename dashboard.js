@@ -24,6 +24,9 @@ dash.calc('meta_totaal',{inputs:['meta_campagne'],title:'Meta Ads totaal',descri
 dash.calc('meta_kosten',{inputs:['meta_campagne'],title:'Kosten per resultaat',description:'Uitgaven gedeeld door bezoeken, en door weergaven maal 1.000',fn:(campagnes)=>campagnes.map(r=>({campagne:r.campagne,per_bezoek:r.bezoeken?r.uitgegeven/r.bezoeken:null,per_1000:r.uitgegeven/r.weergaven*1000}))});
 dash.calc('meta_aandeel',{inputs:['meta_leeftijd'],title:'Advertentieweergaven naar leeftijd',description:'Aandeel van elke leeftijdsgroep in procenten',fn:(leeftijden)=>{const t=leeftijden.reduce((s,r)=>s+Number(r.weergaven),0);return leeftijden.map(r=>({leeftijd:r.leeftijd,procent:Number(r.weergaven)/t*100}))}});
 
+dash.calc('google_kosten',{inputs:['google_totaal'],title:'Google Ads kosten per klik',description:'Uitgaven gedeeld door klikken',fn:(totaal)=>totaal.map(r=>({per_klik:r.kosten/r.klikken}))});
+dash.calc('google_zoekkosten',{inputs:['google_zoekwoord'],title:'Kosten per klik per zoekwoord',description:'Uitgaven gedeeld door klikken',fn:(woorden)=>woorden.map(r=>({zoekwoord:r.zoekwoord,per_klik:r.kosten/r.klikken}))});
+
 function rij(el){const d=dash.data(el.dataset.source);if(d.status!=='ok')return null;if(el.dataset.row)return d.data[+el.dataset.row];const w=el.dataset.where.split('&').map(x=>x.split('=').map(decodeURIComponent));return d.data.find(r=>w.every(([k,v])=>String(r[k])===v))}
 dash.draw('n',el=>{const r=rij(el);if(!r){el.textContent='';return}const v=Number(r[el.dataset.field]),f=el.dataset.fmt;el.textContent=f==='k'?kort(v):nl(v,f?+f:0)});
 dash.draw('t',el=>{const r=rij(el);el.textContent=r?r[el.dataset.field]:''});
@@ -152,3 +155,9 @@ dash.draw('adleeftijd',el=>{
   for(const r of D){const cx=x(r.leeftijd)+x.bandwidth()/2;svg.append('rect').attr('x',x(r.leeftijd)).attr('width',x.bandwidth()).attr('y',y(r.procent)).attr('height',h-32-y(r.procent)).attr('rx',10).attr('fill',r.leeftijd==='55-64'||r.leeftijd==='65+'?Y:'rgba(255,255,255,.28)').on('pointermove pointerdown',()=>toon(o,cx,h/2,r.leeftijd+' jaar',[[null,nl(r.procent,1)+'% van de advertentieweergaven']])).on('pointerleave',()=>weg(o));
     svg.append('text').attr('x',cx).attr('y',y(r.procent)-10).attr('text-anchor','middle').style('font-weight',600).style('font-size','17px').text(nl(r.procent)+'%');svg.append('text').attr('x',cx).attr('y',h-8).attr('text-anchor','middle').style('font-size',w<380?'13px':'15px').text(r.leeftijd)}
 });
+dash.draw('zoekwoorden',el=>{
+  const z=dash.data('google_zoekwoord'),k=dash.data('google_zoekkosten');el.replaceChildren();if(z.status!=='ok'||k.status!=='ok')return;
+  const max=d3.max(z.data,r=>r.klikken);
+  for(const r of z.data){const q=k.data.find(x=>x.zoekwoord===r.zoekwoord),g=d3.select(el).append('div'),h=g.append('h4');h.append('b').style('font-weight',600).text(r.zoekwoord);h.append('b').style('white-space','nowrap').style('flex','none').text(nl(r.klikken)+' klikken');g.append('i').style('width',r.klikken/max*100+'%');g.append('span').text(nl(r.ctr,1)+'% klikt door, € '+nl(q.per_klik,2)+' per klik')}
+});
+dash.draw('zoekopdrachten',el=>{const z=dash.data('google_zoekopdracht');el.replaceChildren();if(z.status!=='ok')return;for(const r of z.data)d3.select(el).append('li').text(r.zoekopdracht)});

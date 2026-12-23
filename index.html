@@ -197,7 +197,13 @@
 
 <style>
 .j-ad{border:1px solid rgba(255,255,255,.2);background:linear-gradient(135deg,rgba(164,137,253,.2),rgba(255,255,255,.03) 60%)}
-.j-soon{float:right;background:var(--y);color:var(--k);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:600}
+.j-gh{margin:clamp(64px,9vw,120px) 0 clamp(36px,5vw,60px)}
+.j-kw>div{padding:16px 0}
+.j-kw h4{margin:0;font:600 18px/1.3 JSans,sans-serif;display:flex;justify-content:space-between;gap:12px}
+.j-kw i{display:block;height:16px;border-radius:0 8px 8px 0;background:var(--y);margin:9px 0;min-width:4px}
+.j-kw span{font-size:15px;color:rgba(255,255,255,.7)}
+.j-chips{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.j-chips li{border-radius:99px;padding:9px 18px;font-size:16px;font-weight:500;background:rgba(10,10,10,.1)}
 .j-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:20px}
 .j-t{border-radius:28px;padding:clamp(20px,2.2vw,32px);font-size:15px;line-height:1.45}
 .j-t strong{display:block;font:400 clamp(38px,4.6vw,66px)/1 JMango,Syne,sans-serif;letter-spacing:-.02em;margin:clamp(24px,3.4vw,52px) 0 12px;min-height:1em;white-space:nowrap}
@@ -223,7 +229,19 @@
     <div class="j-pan j-ad j-wide" id="ads-effect" data-embeddable><h3>Het effect van adverteren</h3><p>Weergaven per dag op Facebook en Instagram samen. In de gele vlakken stonden de advertenties aan.</p><div class="j-ch" style="height:320px" data-draw="effect" data-source="dag meta_dag"></div></div>
     <div class="j-pan j-ad j-wide" id="ads-campagnes" data-embeddable><h3>De vier Meta-campagnes</h3><div class="j-cam" data-draw="campagnes" data-source="meta_campagne meta_kosten"></div></div>
     <div class="j-pan j-ad j-wide" id="ads-leeftijd" data-embeddable><h3>Wie zag de advertenties?</h3><p>Verdeling van de advertentieweergaven naar leeftijd. De 55-plussers zijn het sterkst vertegenwoordigd.</p><div class="j-ch" style="height:260px" data-draw="adleeftijd" data-source="meta_aandeel"></div></div>
-    <div class="j-pan j-ad j-wide" id="google-ads"><span class="j-soon">Cijfers volgen</span><h3>Google Ads</h3></div>
+  </div>
+  <div class="j-gh"><h2>Wie een fiets zoekt, <em>vindt jullie.</em></h2>
+  <p class="j-lead">Mensen die in Google naar een fietsenwinkel in Eindhoven zoeken, klikken door naar de Rijwielcentrale. Cijfers van Google Ads, 1 september t/m 23 december 2026.</p></div>
+  <div class="j-4" id="google-ads">
+    <div class="j-t" id="google-klikken" data-embeddable style="background:var(--y);color:var(--k)"><b>Klikken</b><strong data-draw="n" data-source="google_totaal" data-field="klikken" data-row="0"></strong>keer doorgeklikt vanuit Google</div>
+    <div class="j-t" id="google-ctr" data-embeddable style="background:var(--p);color:var(--k)"><b>Doorklikratio</b><strong><span data-draw="n" data-fmt="1" data-source="google_totaal" data-field="ctr" data-row="0"></span>%</strong>ruim 1 op de 7 vertoningen werd een klik</div>
+    <div class="j-t" id="google-per-klik" data-embeddable style="background:var(--l);color:var(--k)"><b>Kosten per klik</b><strong>€ <span data-draw="n" data-fmt="2" data-source="google_kosten" data-field="per_klik" data-row="0"></span></strong>bij € <span data-draw="n" data-source="google_totaal" data-field="kosten" data-row="0"></span> aan uitgaven</div>
+    <div class="j-t" id="google-vertoningen" data-embeddable style="background:#fff;color:var(--k)"><b>Vertoningen</b><strong data-draw="n" data-source="google_totaal" data-field="vertoningen" data-row="0"></strong>keer in beeld in de zoekresultaten</div>
+  </div>
+  <div class="j-2">
+    <div class="j-pan j-ad" id="google-zoekwoorden" data-embeddable><h3>Zoekwoorden die goed werken</h3><div class="j-kw" style="margin-top:14px" data-draw="zoekwoorden" data-source="google_zoekwoord google_zoekkosten"></div></div>
+    <div class="j-pan" id="google-zoekopdrachten" style="background:var(--p);color:var(--k)" data-embeddable><h3>Hier zochten mensen op</h3><p>Op jullie naam, op de Aalsterweg en op merken als Gazelle en Cortina.</p><ul class="j-chips" data-draw="zoekopdrachten" data-source="google_zoekopdracht"></ul>
+      <p style="margin-top:32px;opacity:1"><b data-draw="n" data-fmt="0" data-source="google_totaal" data-field="mobiel_klikken_pct" data-row="0"></b><b>%</b> van de klikken kwam van een telefoon.</p></div>
   </div>
 </div></section>
 
@@ -255,6 +273,7 @@
   <p>Interacties: likes, reacties, opgeslagen en gedeelde berichten. Op Facebook tellen klikken op berichten ook mee.</p>
   <p>Totalen komen rechtstreeks uit Metricool. Dagwaarden zijn afgelezen uit de Metricool-grafieken en afgerond, dus een dag of maand kan ongeveer 1% afwijken.</p>
   <p>Advertentiecijfers komen rechtstreeks uit Meta Ads. Meta en Metricool tellen weergaven niet op dezelfde manier, dus je kunt ze niet van elkaar aftrekken. Weergaven via advertenties tellen mee bij Facebook en Instagram en drukken daar het aantal interacties per 1.000 weergaven.</p>
+  <p>Google Ads-cijfers komen uit Google Ads en gaan over 1 september t/m 23 december 2026, een iets langere periode dan de rest van het dashboard. Doorklikratio: het deel van de vertoningen waarop iemand klikte.</p>
   <p>TikTok-weergaven staan in de maand waarin de video is geplaatst en zitten niet in de daggrafiek.</p></details></footer>
 </div>
 </div>

@@ -1,4 +1,4 @@
-// Cijfers uit Metricool en Meta Ads, 1 oktober t/m 22 december 2026
+// Cijfers uit Metricool, Meta Ads (1 oktober t/m 22 december 2026) en Google Ads (1 september t/m 23 december 2026)
 window.DATA = {
   kern: [
     {"weergaven": 274890, "volgers": 1343, "volgers_groei_pct": 6.76, "volgers_erbij": 85, "interacties": 603, "berichten": 42, "fb_weergaven_vorige_periode": 748, "fb_weergaven_factor": 287, "paginabezoeken": 773, "paginabezoeken_groei_pct": 150.97, "gedeeld": 121, "kijkuren": 91, "ig_engagement_berichten": 6.88, "ig_engagement_reels": 5.43}
@@ -244,5 +244,24 @@ window.DATA = {
     {"leeftijd": "45-54", "weergaven": "34692"},
     {"leeftijd": "55-64", "weergaven": "47024"},
     {"leeftijd": "65+", "weergaven": "46116"}
+  ],
+  google_totaal: [
+    {"kosten": 709.99, "klikken": 2140, "vertoningen": 14884, "ctr": 14.38, "mobiel_klikken_pct": 64.1}
+  ],
+  google_zoekwoord: [
+    {"zoekwoord": "fietsenwinkel eindhoven", "klikken": 1425, "ctr": 26.64, "kosten": 347.47},
+    {"zoekwoord": "fiets kopen eindhoven", "klikken": 172, "ctr": 29.6, "kosten": 39.4},
+    {"zoekwoord": "fietsenzaak eindhoven", "klikken": 119, "ctr": 11.42, "kosten": 33.3}
+  ],
+  google_zoekopdracht: [
+    {"zoekopdracht": "rijwielcentrale eindhoven"},
+    {"zoekopdracht": "fietsenwinkel eindhoven"},
+    {"zoekopdracht": "gazelle esprit"},
+    {"zoekopdracht": "gazelle esprit t3"},
+    {"zoekopdracht": "cortina u4"},
+    {"zoekopdracht": "fietsenwinkel aalsterweg"},
+    {"zoekopdracht": "rijwielcentrale e bike store"},
+    {"zoekopdracht": "fietsenmaker eindhoven"},
+    {"zoekopdracht": "cortina fiets"}
   ]
 };
